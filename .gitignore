@@ -1,0 +1,4 @@
+dist/
+.amplify/
+result.json
+.secrets/

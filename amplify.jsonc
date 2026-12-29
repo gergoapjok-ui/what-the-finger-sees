@@ -1,0 +1,10 @@
+// AWS Amplify Gen 3. A static site and a small database for the shared shelf (migrations/).
+{
+  "name": "what-the-finger-sees",
+  "deploy": {
+    "install": "true",
+    "build": "node build.mjs",
+    "output_directory": "dist"
+  },
+  "backend": {}
+}

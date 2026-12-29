@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What the finger sees</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="studs" aria-hidden="true"></div>
+  <main>
+    <header>
+      <h1>What the finger sees</h1>
+      <p>A picture can be clear to your eye and mush to a fingertip. Draw something, feel what is left of it, then let the app repair it.</p>
+    </header>
+
+    <div class="boards">
+      <section aria-labelledby="eye-title">
+        <h2 id="eye-title">Your drawing</h2>
+        <canvas id="eye" width="650" height="650" aria-label="Drawing board. Draw with a mouse, pen or finger."></canvas>
+        <div class="tools">
+          <button id="undo" type="button">Undo</button>
+          <button id="clear" type="button">Clear</button>
+          <label class="button">Open a line drawing<input id="file" type="file" accept="image/*"></label>
+        </div>
+        <div class="tools" id="examples"><span>Try one:</span></div>
+      </section>
+
+      <section aria-labelledby="touch-title">
+        <h2 id="touch-title">Under your fingertip</h2>
+        <canvas id="touch" width="650" height="650" tabindex="0" aria-label="Fingertip view. Move the pointer or use the arrow keys to feel one spot at a time."></canvas>
+        <div class="tools">
+          <label class="check"><input id="whole" type="checkbox"> Show the whole picture</label>
+          <span id="which" class="switch" hidden>
+            <button id="as-drawn" type="button" aria-pressed="false">As drawn</button>
+            <button id="as-repaired" type="button" aria-pressed="true">Repaired</button>
+          </span>
+        </div>
+        <button id="repair" class="primary" type="button">Repair it for the finger</button>
+      </section>
+    </div>
+
+    <p id="message" role="status"></p>
+    <section id="changes" hidden aria-labelledby="changes-title" aria-live="polite">
+      <h2 id="changes-title">What changed</h2>
+      <ul></ul>
+    </section>
+
+    <section class="make" aria-labelledby="make-title">
+      <h2 id="make-title">Make it touchable</h2>
+      <p>Name the picture. The name is printed under it in braille. The files hold the version shown in the fingertip view.</p>
+      <div class="tools">
+        <label>Name <input id="name" type="text" maxlength="24" autocomplete="off"></label>
+        <label>Braille
+          <select id="language"><option value="en">English</option><option value="hu">Magyar</option></select>
+        </label>
+        <output id="cells" for="name language"></output>
+      </div>
+      <p id="name-note" role="status"></p>
+      <div class="tools">
+        <button id="stl" type="button">Download for a 3D printer (STL)</button>
+        <button id="sheet" type="button">Download a swell paper page (SVG, print at 100%)</button>
+        <button id="share" type="button" hidden>Put it on the shelf</button>
+      </div>
+    </section>
+
+    <section id="shelf" class="make" hidden aria-labelledby="shelf-title">
+      <h2 id="shelf-title">Can you tell what it is?</h2>
+      <p>One picture from the shelf, one fingertip at a time. Type your guess to see it whole.</p>
+      <canvas id="shelf-touch" width="650" height="650" tabindex="0" aria-label="A picture from the shelf. Move the pointer or use the arrow keys to feel it."></canvas>
+      <form id="guess-form" class="tools">
+        <label>It is a <input id="guess" type="text" maxlength="40" autocomplete="off" disabled></label>
+        <button id="answer" type="submit" disabled>Answer</button>
+        <button id="next" type="button">Another picture</button>
+      </form>
+      <p id="verdict" role="status"></p>
+    </section>
+
+    <p class="honest">The fingertip view is a model, not a measurement: it blurs the picture and shows one spot at a time. Only people who feel the printed page can say what works.</p>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

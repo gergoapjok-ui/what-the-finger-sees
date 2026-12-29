@@ -1,0 +1,33 @@
+/* Colours come from tactile things: swell paper, its black raised ink, and the yellow studs at a crossing. */
+:root { --ground: #eef1f2; --paper: #fff; --ink: #16181d; --felt: #10263f; --stud: #f2bd1d; --soft: #4d5966; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 1.0625rem/1.5 "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif; }
+.studs { height: 28px; background: radial-gradient(circle at 14px 14px, #c99a0c 0 6px, transparent 7px) 0 0 / 28px 28px var(--stud); }
+main { max-width: 68rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.05; margin: 0 0 .5rem; letter-spacing: -.01em; }
+h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
+header p { max-width: 38em; margin: 0 0 1.75rem; }
+.boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2rem; align-items: start; }
+canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; touch-action: none; border-radius: 4px; }
+#eye { background: var(--paper); border: 2px solid var(--ink); cursor: crosshair; }
+#touch { background: var(--felt); border: 2px solid var(--felt); cursor: none; }
+.tools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .75rem; min-height: 2.75rem; }
+button, .button { font: inherit; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 4px; padding: .4rem .9rem; cursor: pointer; }
+button:hover, .button:hover { background: #fdf1c8; }
+.button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.button:focus-within, button:focus-visible, canvas:focus-visible, input:focus-visible { outline: 3px solid #1765c0; outline-offset: 2px; }
+.switch button { border-radius: 0; margin-right: -2px; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.check { display: inline-flex; gap: .4rem; align-items: center; }
+.check input { width: 1.1rem; height: 1.1rem; }
+.primary { width: 100%; margin-top: .75rem; padding: .8rem; font-size: 1.2rem; font-weight: 700; background: var(--stud); }
+.primary:hover { background: #ffd04a; }
+.primary:disabled { opacity: .5; cursor: default; }
+#message { min-height: 1.5rem; font-weight: 700; }
+#changes ul { padding-left: 1.2rem; max-width: 40em; margin: 0; }
+.make { margin-top: 2rem; }
+.make p { max-width: 40em; }
+.make input, .make select { font: inherit; border: 2px solid var(--ink); border-radius: 4px; padding: .3rem .5rem; }
+#shelf-touch { background: var(--felt); border: 2px solid var(--felt); cursor: none; max-width: 30rem; }
+#cells { font-size: 1.6rem; letter-spacing: .1em; }
+.honest { color: var(--soft); max-width: 42em; margin-top: 2rem; }
